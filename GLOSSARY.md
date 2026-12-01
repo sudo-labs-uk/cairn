@@ -58,6 +58,10 @@ _Avoid_: Solid, loose, verified, mastered
 One open question, linked from every note it touches, and closed by an interview.
 _Avoid_: Gap, proposal, task, todo
 
+**Open end**:
+What an interview's review leaves unfinished: a "don't know" answer, an error not fixed on the spot, or a missing piece the review had to teach. The owner studies it now, parks it, or drops it.
+_Avoid_: Gap, loose end, follow-up
+
 **Going deeper**:
 The part of a note that lists the open queue items touching it, and nothing else.
 _Avoid_: Next steps, open questions

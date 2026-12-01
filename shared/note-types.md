@@ -14,8 +14,9 @@ derive them from the type's name.
 
 A template's `company:` line is left empty when the note carries no company tag.
 
-A note is `defensible` when every required heading has an answer, no review error is parked as a queue
-item, and the owner said yes at its last read-back. Otherwise it is `draft`.
+A note is `defensible` when every required heading has an answer, no open queue item tagged
+`review-error` touches it, and the owner said yes at its last read-back. A dropped open end does not
+count against it ("Open ends" in `rules.md`). Otherwise it is `draft`.
 
 ## Questions
 
@@ -67,7 +68,7 @@ and "What it combines" (synthesis). They feed the note's `depends:` list.
 
 | File | Lives in | Written by |
 |---|---|---|
-| `templates/queue.md` | `queue/<slug>.md` | interview, sweep, setup (KB onboarding), brief |
+| `templates/queue.md` | `queue/<slug>.md` | interview, sweep, setup (KB onboarding), brief; `studied:` set by study |
 | `templates/map.md` | `maps/<area>.md`, for company notes only | interview, when no map fits the topic |
 | `templates/brief.md` | `briefs/<slug>.md` | brief; its topic statuses also by study, interview and brief rehearse |
 
@@ -80,7 +81,9 @@ and "What it combines" (synthesis). They feed the note's `depends:` list.
 | `{{links}}` | `queue.md` | wikilinks to every note the question touches, comma-separated |
 | `{{owner}}` | the vault's `README.md` | `owner` from `cairn.toml` (setup only) |
 
-A queue item's `tags:` frontmatter holds `in-your-kb` when the owner's knowledge base covers the topic.
+A queue item's `tags:` frontmatter holds `in-your-kb` when the owner's knowledge base covers the topic,
+`open-end` when it holds an open end or a rehearsal gap, and `review-error` when the interview's review
+found it wrong or missing. Its `studied:` holds the date a study run on it ended.
 
 ## Other files in a vault
 
@@ -90,5 +93,5 @@ A queue item's `tags:` frontmatter holds `in-your-kb` when the owner's knowledge
 | `interviews/YYYY-MM-DD-HHMM-sweep.md` | sweep (record) |
 | `interviews/YYYY-MM-DD-HHMM-rehearse-<topic-slug>.md` | brief rehearse (transcript) |
 | `briefs/<slug>.md` | brief |
-| `study/<slug>/README.md`, `study/<slug>/outputs/` | study |
+| `study/<slug>/README.md`, `study/<slug>/outputs/` | study; interview adds a gaps entry when an open end is parked |
 | `study/<slug>/lab/` | study, when a step needs a lab |

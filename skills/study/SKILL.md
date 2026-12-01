@@ -1,6 +1,6 @@
 ---
 name: study
-description: Teach the owner one topic hands-on in at most 20 minutes before they are interviewed on it, writing a study pack (sources, walkthrough, outputs) to study/<slug>/ in their vault as the session runs. Lists matching notes from their existing knowledge base as "your earlier notes", read only. May build a hands-on lab in study/<slug>/lab/, with the tool the vault's cairn.toml names for that kind of lab (a Hex notebook, scripts in a terminal). Keeps a "resume study" queue item open until the scope is taught, so a session stopped early resumes where it left off. Ends by handing off to /cairn:interview. Use when they type /cairn:study <topic> or /cairn:study <queue-item>, say "teach me X", "help me learn X", "I want to understand X before the interview", or when /cairn:interview offers a study session because no study pack exists yet.
+description: Teach the owner one topic hands-on in at most 20 minutes before they are interviewed on it, writing a study pack (sources, walkthrough, outputs) to study/<slug>/ in their vault as the session runs. Lists matching notes from their existing knowledge base as "your earlier notes", read only. May build a hands-on lab in study/<slug>/lab/, with the tool the vault's cairn.toml names for that kind of lab (a Hex notebook, scripts in a terminal). Keeps a "resume study" queue item open until the scope is taught, so a session stopped early resumes where it left off. Ends by handing off to /cairn:interview, or to /cairn:interview close when given a queue item that holds an open end. Use when they type /cairn:study <topic> or /cairn:study <queue-item>, say "teach me X", "help me learn X", "I want to understand X before the interview", or when /cairn:interview offers a study session because no study pack exists yet.
 ---
 
 # Study
@@ -9,7 +9,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md`, `${CLAUDE_PLUGIN_ROOT}/shared/note
 `${CLAUDE_PLUGIN_ROOT}/GLOSSARY.md` before anything else.
 
 One topic, taught hands-on in at most 20 minutes, ending in a reading list and a hand-off to
-`/cairn:interview`. This is the session where Claude teaches; the interview is where it only asks.
+`/cairn:interview`. Given a queue item that holds an open end, it teaches only that gap (see "Open end mode"). This is the session where Claude teaches; the interview is where it only asks.
 
 ## What it produces
 
@@ -28,7 +28,7 @@ and its pack's `README.md` carries the company tag.
    `cairn.toml`. When `[study] expect_desktop` is true and `CLAUDE_CODE_ENTRYPOINT` is `cli` (a terminal
    session), say that study expects the Claude Code desktop app and ask whether to go on here. Name the
    slug, the same one the note will take, and whether it is a company topic ("Company topics" in
-   `rules.md`). If the argument is a queue item, its question is the whole scope. If
+   `rules.md`). If the argument is a queue item, its question is the whole scope; when it holds an open end, "Open end mode" below changes this step and the ones after it. If
    `queue/resume-study-<slug>.md` is open, the scope is what it lists as left. If `study/<slug>/` exists,
    this is a refresher: read the pack and ask what to revisit. Create `study/<slug>/README.md`, or append
    a dated section to the existing one, holding the date and the scope, and `study/<slug>/outputs/` with
@@ -65,6 +65,24 @@ and its pack's `README.md` carries the company tag.
 6. **Commit.** Commit and push the vault as "Commit and push" says, with message
    `study: <slug>`, and end with the line Session state rule 3 asks for. Done when the commit lands and
    the line is said.
+
+## Open end mode
+
+`/cairn:study <queue-item>` on an item tagged `open-end` (written by an interview's wave or a failed
+rehearsal) runs the steps above with these changes. "Open ends" in `rules.md` holds the rules.
+
+- **Open.** The pack is `study/<slug>/`, `<slug>` being the first note in the item's `Topics:` line; create it as in a first study when it does not exist. The scope is
+  the item's question alone, and the refresher question is skipped. Append to today's `## Gaps, YYYY-MM-DD`
+  section, adding it when missing, with `### <item-slug>` for the item; when that entry exists already
+  (a parked open end), read it and start from it instead of writing a second one. The resume item is
+  `queue/resume-study-<item-slug>`.
+- **Probe.** Skipped: the owner's answer and the review's findings in the transcript the item links, and
+  the entry itself, are the misconceptions to teach against.
+- **Sources and Teach.** Only what the gap needs, in the same steps, appended under the item's entry.
+  The last check question is the item's own question.
+- **Hand-off.** Set `studied:` to today in the item, leave it open, and say to run
+  `/cairn:interview close <item>` once the reading is done. A brief topic's status does not change.
+- **Commit.** Message `study: <item-slug>`.
 
 ## Style
 
