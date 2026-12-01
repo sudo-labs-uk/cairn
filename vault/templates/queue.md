@@ -5,6 +5,7 @@ depends: []
 status: open
 tags: []
 opened: {{date}}
+studied:
 closed:
 ---
 # {{title}}

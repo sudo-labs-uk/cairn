@@ -78,8 +78,8 @@ how many were left out.
    note's topic as a partial. Then check filenames and headings under each `[sources.kb]` path: a match never drops a topic; tag it "in your KB" with the file
    path. Note any open queue item whose topic the material touched. Append the remaining topics to the
    record. With none left, append "no gaps", close the resume item, commit, and end with the line "No gaps
-   since <window start>; record at <path>. Say read-back for a 5-minute read-back, or run /cairn:interview
-   close <item> on an open queue item." When a brief is open, that line names its next command first.
+   since <window start>; record at <path>. Say read-back for a 5-minute read-back, or run an open queue
+   item's next command ("Open ends" rule 5)." When a brief is open, that line names its next command first.
    Done when every remaining topic is a gap or a partial, or the no-gaps line is said.
 6. **Graph.** For each topic, list what it is built on, from the `depends:` frontmatter of existing notes
    and queue items, and your own judgement where none exists; every guessed link is a proposal. Its
@@ -109,8 +109,9 @@ how many were left out.
     "Going deeper" in each existing note it touches. Write kept links into the `depends:` frontmatter of
     existing notes. Weekly: run at most one study, interview or rehearsal now. Daily and monthly never start one.
     Append each file written to the record. Done when every pick has a file or has run.
-11. **Read-back.** Daily: offer one choice, one question: an open brief's next command from step 9, close
-    an open queue item noted in step 5, or a 5-minute read-back. For either of the first two, end by
+11. **Read-back.** Daily: offer one choice, one question: an open brief's next command from step 9, an open
+    queue item noted in step 5 (its next command is "Open ends" rule 5's for an `open-end` item, else
+    `/cairn:interview close <item>`), or a 5-minute read-back. For either of the first two, end by
     naming the command; do not start it. Weekly: one
     read-back. Monthly: three read-backs, then the month check: read the notes changed in the
     window and list pairs that contradict each other and notes that name a topic with a note but do

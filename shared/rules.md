@@ -146,15 +146,15 @@ Claude's writing, confirmed line by line by the owner, and never a note.
    | `noted` | its note is `defensible` | `/cairn:brief rehearse <brief> <topic>` |
    | `passed` | a rehearsal passed | none |
 
-   While a `noted` topic has open gap items from a failed rehearsal (rule 5), its next command is
-   `/cairn:interview close <item>` for the first of them instead. A new brief starts each topic at the
+   While a `noted` topic has open gap items from a failed rehearsal (rule 5), its next command is the
+   first item's next command under "Open ends" rule 5 instead. A new brief starts each topic at the
    highest status that already holds. Whichever skill changes the
    fact a status rests on sets the status, and only forward, except that a note going back to `draft`
    sets its topic back to `studied` in every open brief.
 5. A rehearsal passes only when both hold: Claude's grade against the study pack's sources, the note's
    sources, and the code or documents behind them finds nothing wrong or missing, and the owner says
    they would say it that way in the room. Anything else is a fail: the topic stays `noted`, and each gap
-   becomes a queue item touching the topic's note.
+   becomes a queue item touching the topic's note, tagged `open-end` and not `review-error`.
 6. A brief about the employer's work carries the company tag. Its audience names roles, never personal
    details. Files it causes on a general topic (a study pack, a gap queue item) follow "Company topics":
    no tag, no employer names, and the brief's questions restated in general terms.
@@ -165,9 +165,43 @@ Claude's writing, confirmed line by line by the owner, and never a note.
 ## Interview conduct
 
 During an interview's questions, Claude only asks. Every turn is a question or a one-line
-acknowledgement. When the owner asks for an explanation, the answer is "after the interview": record a
-queue item and ask the next question. Teaching happens in `/cairn:study` beforehand and in the review
-after the questions.
+acknowledgement. When the owner asks for an explanation, the answer is "after the interview": record it
+as an open end and ask the next question. Teaching happens in `/cairn:study` beforehand, in the review
+after the questions, and in a study run on an open end. What the review leaves open goes to the owner in
+one wave ("Open ends").
+
+## Open ends
+
+An open end is what an interview's review leaves unfinished: a "don't know" answer, a review error the
+owner did not fix on the spot, or a missing piece the review had to teach. "Going deeper" answers are
+not open ends; they follow "Queue and lock-in".
+
+1. After the review, every open end goes to the owner through AskUserQuestion: one question per open end,
+   at most four per wave, one wave per turn. The options are always these three, in this order, the first
+   marked recommended:
+
+   | Option | Leaves the vault with |
+   |---|---|
+   | Study now (Recommended) | A queue item for the open end. After the interview's commit, `/cairn:study <item>` runs in the same session; it sets the item's `studied:` and hands off to `/cairn:interview close <item>`. |
+   | Park (study later) | A queue item for the open end, and its teaching appended to the study pack's gaps section so it is ready. Next commands: `/cairn:study <item>`, then `/cairn:interview close <item>`. |
+   | Drop | No queue item. The owner's answer stays in the note as given, and the transcript records the open end as dropped. |
+
+2. A review error the owner can fix without teaching (a slip, a wrong direction) is re-answered in the
+   review, as the same question, and is not an open end. "Later" makes it one.
+3. A queue item written for an open end carries the tag `open-end`, and also `review-error` when it came
+   from a review error or a missing piece. It is not capped, and its `studied:` stays empty until a study
+   run on it ends.
+4. The pack's gaps section is `## Gaps, YYYY-MM-DD` in `study/<slug>/README.md`, where `<slug>` is the slug
+   of the first note in the item's `Topics:` line, with one `### <item-slug>` entry per item: its
+   question, what the review found wrong or missing, the correct explanation, and the sources. Park writes
+   the entry from the review; a study run on the item writes or extends it with the hands-on steps. Like
+   every pack text it is Claude's writing, unmarked, and follows "Company topics".
+5. The next command for an open item tagged `open-end` is `/cairn:study <item>` while its `studied:` is
+   empty, and `/cairn:interview close <item>` once it is set. Every skill that names a command for such an
+   item uses this rule.
+6. Drop never blocks `defensible` by itself: the owner chose it, and the read-back lists every dropped
+   review error so the yes is informed. A dropped "don't know" on a required heading still leaves that
+   heading empty, so the note stays `draft` until `/cairn:interview <slug>` asks it again.
 
 ## Links
 
@@ -182,13 +216,13 @@ after the questions.
 ## Queue and lock-in
 
 - Answers to the "Going deeper" question become at most two queue items per interview; further ones are
-  dropped. "Don't know" answers and parked review errors are not capped.
+  dropped. Open ends studied now or parked are not capped ("Open ends").
 - A queue item's slug names its question, is unique like every slug, and never equals a
   note's slug. A topic parked at the gate is `learn-<topic-slug>`; a resume item is
   `resume-<skill>-<slug>`.
 - Queue items are never worked through on their own. One comes back only when a sweep's material touches
   it, or when the owner asks to close it.
-- A review error parked as a queue item keeps the note `draft`.
+- A queue item tagged `review-error` keeps every note it touches `draft` until it is closed.
 - A read-back the owner rejects sets the note to `draft` and names the heading that no longer sounds like
   them in `resume-interview-<slug>`; the next interview on it asks only the headings that item lists.
 
