@@ -51,9 +51,10 @@ One topic, the owner's words, inside the interview limit for its type. Claude co
    they happen. Then list the open ends ("Open ends" in `rules.md`): every "don't know" answer, every
    error not fixed, every missing piece you had to teach. With none, go to step 5. Otherwise put them all
    to the owner through AskUserQuestion as "Open ends" rule 1 says: one question per open end, naming the
-   heading it touches, at most four per wave, with the options Study now (Recommended), Park (study
-   later) and Drop. The Drop option says that a dropped "don't know" on a required heading leaves the
-   note `draft`. Append each choice to the transcript as it comes, and a dropped open end as "dropped".
+   heading it touches and whether that heading is required, at most four per wave, with the options
+   Study now (Recommended), Park (study later) and Drop. Each option's description says what it leaves:
+   Study now and Park say that an item written for a review error keeps the note `draft` until it
+   closes; Drop says the note stays `draft` only when the heading then has no answer at all. Append each choice to the transcript as it comes, and a dropped open end as "dropped".
    Done when every answer has been reviewed and every open end has a choice.
 5. **Note.** Copy the type's template into the type's folder from `note-types.md`
    as `<slug>.md`, or open the existing note on a re-interview, replace `{{title}}`, and fill `company:`
